@@ -37,7 +37,7 @@ Versão em avaliação, com ilustrações e SEO completo. Usa a mesma paleta de 
 - **Marca:** logo, ícones e mosaicos em uso ficam em `assets/marca/`. O kit completo não está neste repositório.
   - **Logo:** compacta no topo, sozinha, e no rodapé, com "Psicóloga, CRP 02/35019" em texto. O CRP também está em "Sobre mim". Nunca sobre mosaico ou foto.
   - **Mosaico:** uma faixa por página, em Areia, depois da abertura. Canteiro é o padrão; Folhagem em luto e tristeza, Casario em relacionamentos, Travessia em brasileiros no exterior.
-  - **Cores:** Barro conduz. Folha é a barra "Não é preciso ter tudo claro para começar", os marcadores de "Sobre mim" e, nas ilustrações, poltronas, novelo, mala e plantas (`c-estofado`, `c-almofada`, `c-verde`). Luz só em lâmpadas, sol e janelas.
+  - **Cores:** Barro conduz. Folha é a barra "Não é preciso ter tudo claro para começar", os marcadores de "Sobre mim" (as quatro peças da logo) e, nas ilustrações, poltronas, novelo, mala e plantas (`c-estofado`, `c-almofada`, `c-verde`). Luz só em lâmpadas, sol e janelas.
   - **Cantos:** 8 px em botões e campos, 14 px em blocos (`--canto` e `--canto-bloco`).
   - **Ilustrações:** sem pessoas desenhadas.
 - **Demonstração de paletas:** `demonstracao/paletas.html` mostra a página inicial em Terracota, Verde, Figo e Tangerina, sem alterar o site. Apagar a pasta `demonstracao/` antes de publicar.

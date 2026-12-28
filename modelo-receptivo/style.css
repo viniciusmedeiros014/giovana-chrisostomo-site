@@ -512,8 +512,15 @@ a, summary, label, select { touch-action: manipulation; -webkit-tap-highlight-co
 /* Compromissos e registro */
 .destaques { display: grid; gap: .9rem 3rem; margin-top: var(--r-grupo); }
 @media (min-width: 70rem) { .destaques { grid-template-columns: auto auto; justify-content: start; } }
-.destaques li { padding-left: 1.6rem; position: relative; }
-.destaques li::before { content: ""; position: absolute; left: 0; top: .42em; width: .75rem; height: 1rem; border-radius: .4rem .4rem 0 0; background: var(--folha); }
+.destaques li { padding-left: 2rem; position: relative; }
+/* Marcadores: as quatro peças da logo. Em duas colunas, ficam na posição que têm no símbolo; em uma, alternam arco e folha */
+.destaques li::before { content: ""; position: absolute; left: 0; top: calc(.5lh - .5625rem); width: 1.125rem; height: 1.125rem; background: var(--folha); -webkit-mask: var(--peca) center / contain no-repeat; mask: var(--peca) center / contain no-repeat; }
+.destaques { --arco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36.33 36.33 82.5 82.5'%3E%3Cpath d='M36.33 118.83L36.33 77.58C36.33 66.64 40.68 56.15 48.42 48.42C56.15 40.68 66.64 36.33 77.58 36.33C88.52 36.33 99.02 40.68 106.75 48.42C114.49 56.15 118.83 66.64 118.83 77.58L118.83 118.83Z'/%3E%3C/svg%3E"); --folha-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='137.17 36.33 82.5 82.5'%3E%3Cpath d='M137.17 118.83C137.17 96.95 145.86 75.97 161.33 60.5C176.8 45.03 197.79 36.33 219.67 36.33C219.67 58.21 210.97 79.2 195.5 94.67C180.03 110.14 159.05 118.83 137.17 118.83Z'/%3E%3C/svg%3E"); --folha-e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36.33 137.17 82.5 82.5'%3E%3Cpath d='M118.83 137.17C118.83 159.05 110.14 180.03 94.67 195.5C79.2 210.97 58.21 219.67 36.33 219.67C36.33 197.79 45.03 176.8 60.5 161.33C75.97 145.86 96.95 137.17 118.83 137.17Z'/%3E%3C/svg%3E"); --arco-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='137.17 137.17 82.5 82.5'%3E%3Cpath d='M219.67 137.17L219.67 178.42C219.67 189.36 215.32 199.85 207.58 207.58C199.85 215.32 189.36 219.67 178.42 219.67C167.48 219.67 156.98 215.32 149.25 207.58C141.51 199.85 137.17 189.36 137.17 178.42L137.17 137.17Z'/%3E%3C/svg%3E"); }
+.destaques li:nth-child(4n+1) { --peca: var(--arco); }
+.destaques li:nth-child(4n+2) { --peca: var(--folha-d); }
+.destaques li:nth-child(4n+3) { --peca: var(--arco-b); }
+.destaques li:nth-child(4n) { --peca: var(--folha-e); }
+@media (min-width: 70rem) { .destaques li:nth-child(4n+3) { --peca: var(--folha-e); } .destaques li:nth-child(4n) { --peca: var(--arco-b); } }
 
 /* Formação e experiência: faixa escura de ponta a ponta, com três blocos do mesmo peso */
 .trajeto { background: var(--color-dark-bg); color: var(--color-dark-text); }
