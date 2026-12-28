@@ -510,17 +510,24 @@ a, summary, label, select { touch-action: manipulation; -webkit-tap-highlight-co
 .lustre__toque { fill: none; stroke: transparent; stroke-width: 84; pointer-events: stroke; }
 
 /* Compromissos e registro */
-.destaques { display: grid; gap: .9rem 3rem; margin-top: var(--r-grupo); }
-@media (min-width: 70rem) { .destaques { grid-template-columns: auto auto; justify-content: start; } }
-.destaques li { padding-left: 2rem; position: relative; }
-/* Marcadores: as quatro peças da logo. Em duas colunas, ficam na posição que têm no símbolo; em uma, alternam arco e folha */
+/* Celular: uma coluna. Tablet: matriz 2x2, com a peça acima do texto. Computador: matriz 2x2, com a peça ao lado */
+.destaques { display: grid; gap: .9rem; margin-top: var(--r-grupo); }
+.destaques li { position: relative; padding-left: 2rem; }
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .destaques { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+  .destaques li { padding: 1.875rem 0 0; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+}
+@media (min-width: 64rem) { .destaques { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } .destaques li { text-wrap: balance; } }
+@media (min-width: 70rem) { .destaques { grid-template-columns: auto auto; justify-content: start; column-gap: 3rem; } }
+/* Marcadores: as quatro peças da logo. Na matriz, ficam na posição que têm no símbolo; em uma coluna, alternam arco e folha */
 .destaques li::before { content: ""; position: absolute; left: 0; top: calc(.5lh - .5625rem); width: 1.125rem; height: 1.125rem; background: var(--folha); -webkit-mask: var(--peca) center / contain no-repeat; mask: var(--peca) center / contain no-repeat; }
 .destaques { --arco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36.33 36.33 82.5 82.5'%3E%3Cpath d='M36.33 118.83L36.33 77.58C36.33 66.64 40.68 56.15 48.42 48.42C56.15 40.68 66.64 36.33 77.58 36.33C88.52 36.33 99.02 40.68 106.75 48.42C114.49 56.15 118.83 66.64 118.83 77.58L118.83 118.83Z'/%3E%3C/svg%3E"); --folha-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='137.17 36.33 82.5 82.5'%3E%3Cpath d='M137.17 118.83C137.17 96.95 145.86 75.97 161.33 60.5C176.8 45.03 197.79 36.33 219.67 36.33C219.67 58.21 210.97 79.2 195.5 94.67C180.03 110.14 159.05 118.83 137.17 118.83Z'/%3E%3C/svg%3E"); --folha-e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36.33 137.17 82.5 82.5'%3E%3Cpath d='M118.83 137.17C118.83 159.05 110.14 180.03 94.67 195.5C79.2 210.97 58.21 219.67 36.33 219.67C36.33 197.79 45.03 176.8 60.5 161.33C75.97 145.86 96.95 137.17 118.83 137.17Z'/%3E%3C/svg%3E"); --arco-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='137.17 137.17 82.5 82.5'%3E%3Cpath d='M219.67 137.17L219.67 178.42C219.67 189.36 215.32 199.85 207.58 207.58C199.85 215.32 189.36 219.67 178.42 219.67C167.48 219.67 156.98 215.32 149.25 207.58C141.51 199.85 137.17 189.36 137.17 178.42L137.17 137.17Z'/%3E%3C/svg%3E"); }
 .destaques li:nth-child(4n+1) { --peca: var(--arco); }
 .destaques li:nth-child(4n+2) { --peca: var(--folha-d); }
 .destaques li:nth-child(4n+3) { --peca: var(--arco-b); }
 .destaques li:nth-child(4n) { --peca: var(--folha-e); }
-@media (min-width: 70rem) { .destaques li:nth-child(4n+3) { --peca: var(--folha-e); } .destaques li:nth-child(4n) { --peca: var(--arco-b); } }
+@media (min-width: 40rem) { .destaques li:nth-child(4n+3) { --peca: var(--folha-e); } .destaques li:nth-child(4n) { --peca: var(--arco-b); } }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .destaques li::before { top: 0; width: 1.25rem; height: 1.25rem; } }
 
 /* Formação e experiência: faixa escura de ponta a ponta, com três blocos do mesmo peso */
 .trajeto { background: var(--color-dark-bg); color: var(--color-dark-text); }
@@ -566,15 +573,9 @@ a, summary, label, select { touch-action: manipulation; -webkit-tap-highlight-co
 .recado__conversa label span { font-weight: 400; color: var(--texto-suave); }
 .recado textarea { width: 100%; margin: .75rem 0 1.75rem; padding: 1rem 1.15rem; resize: vertical; border: 2px solid var(--texto-suave); border-radius: var(--canto); background: var(--color-surface); color: var(--texto); font: inherit; line-height: 1.5; }
 .recado__nota { margin-top: 1.25rem; font-size: .9375rem; text-align: center; max-width: none; color: var(--texto-suave); }
-/* Tablet: as opções se esticam e fecham cada linha, sem sobras à direita */
-@media (min-width: 40rem) and (max-width: 63.99rem) {
-  .recado__temas { gap: .65rem .5rem; }
-  .recado__temas label { flex: 1 1 auto; }
-  .recado__temas span { justify-content: center; padding-inline: .8rem; font-size: .9375rem; text-align: center; }
-}
-/* Celular, em pé ou deitado: sem opções para marcar. A mensagem já vem pronta, e basta um toque */
+/* Celular e tablet: sem opções para marcar, que só aparecem no computador. A mensagem já vem pronta, e basta um toque */
 .recado .recado__rapido { display: none; }
-@media (max-width: 39.99rem), (max-height: 30rem) and (orientation: landscape) {
+@media (max-width: 63.99rem) {
   .recado__temas, .recado .recado__completo { display: none; }
   .recado .recado__rapido { display: block; }
 }
@@ -670,4 +671,4 @@ body:not(.lp) .sobre { padding-top: 0; }
 }
 
 /* Página para idosos: texto de 18 px, como no guia de fontes */
-.lp-idosos, .lp-idosos :is(.lp-piso li, .caminho p, .trajeto li p, .recado__para, .duvida__resposta) { font-size: 1.125rem; }
+.lp-idosos, .lp-idosos :is(.lp-piso li, .destaques li, .caminho p, .trajeto li p, .recado__para, .duvida__resposta) { font-size: 1.125rem; }

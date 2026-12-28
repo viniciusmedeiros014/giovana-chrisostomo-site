@@ -41,7 +41,7 @@ Versão em avaliação, com ilustrações e SEO completo. Usa a mesma paleta de 
   - **Cantos:** 8 px em botões e campos, 14 px em blocos (`--canto` e `--canto-bloco`).
   - **Ilustrações:** sem pessoas desenhadas.
 - **Demonstração de paletas:** `demonstracao/paletas.html` mostra a página inicial em Terracota, Verde, Figo e Tangerina, sem alterar o site. Apagar a pasta `demonstracao/` antes de publicar.
-- **Telas:** celular até 640 px, tablet de 640 a 1024 px e computador acima disso; a partir de 1600 px tudo cresce junto. O celular deitado tem ajustes próprios. No celular, a página inicial tem um menu, e "O que te traz aqui?" mostra só a mensagem pronta, sem opções para marcar.
+- **Telas:** celular até 640 px, tablet de 640 a 1024 px e computador acima disso; a partir de 1600 px tudo cresce junto. O celular deitado tem ajustes próprios. No celular, a página inicial tem um menu. As opções de "O que te traz aqui?" aparecem só no computador; no celular e no tablet fica a mensagem pronta.
 - **Slideshow dos temas:** no celular e no tablet, "Como posso te ajudar" passa sozinho, um portal por vez, quando a animação termina, e dá a volta no fim. A quantidade de portais na tela é o `--por-vez` em `modelo-receptivo/style.css` (2, 3 ou 4). No computador, a galeria continua inteira.
 - **Frases digitadas:** o convite depois dos temas e a frase final se escrevem na primeira vez que aparecem em cada visita à página.
 - **Formação e experiência:** a faixa escura depois da apresentação é igual em todas as páginas.
