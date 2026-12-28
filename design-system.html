@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System | Giovana Chrisóstomo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/marca/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/icone-180.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .ds h2 { margin: var(--space-8) 0 var(--space-4); font-size: var(--fs-h3); }
+    .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+    .swatch__color { height: 80px; }
+    .swatch__label { padding: var(--space-3); font-size: var(--fs-sm); line-height: 1.4; }
+    .swatch__label code { color: var(--color-text-muted); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+    .type-sample > * + * { margin-top: var(--space-4); }
+  </style>
+</head>
+<body>
+  <main class="page ds">
+    <div class="container">
+      <h1>Design System</h1>
+      <p class="lead">Fonte única de verdade: <code>css/tokens.css</code>. Paleta e fontes são provisórias, <span class="todo">[a definir com a profissional]</span>.</p>
+
+      <h2>Cores (tokens semânticos)</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-bg)"></div><div class="swatch__label">Fundo<br><code>--color-bg</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-surface)"></div><div class="swatch__label">Superfície<br><code>--color-surface</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-surface-alt)"></div><div class="swatch__label">Superfície alt.<br><code>--color-surface-alt</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-border)"></div><div class="swatch__label">Borda<br><code>--color-border</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-text)"></div><div class="swatch__label">Texto<br><code>--color-text</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-text-muted)"></div><div class="swatch__label">Texto secundário<br><code>--color-text-muted</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-primary)"></div><div class="swatch__label">Primária<br><code>--color-primary</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-primary-soft)"></div><div class="swatch__label">Primária suave<br><code>--color-primary-soft</code></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:var(--color-focus)"></div><div class="swatch__label">Foco<br><code>--color-focus</code></div></div>
+      </div>
+
+      <h2>Tipografia</h2>
+      <div class="type-sample">
+        <h1>Título H1 — serifada</h1>
+        <h2 style="margin:0">Título H2 — Nem todo sofrimento tem nome.</h2>
+        <h3>Título H3 — Ansiedade e angústia</h3>
+        <p class="lead">Lead — texto de apoio em destaque.</p>
+        <p>Corpo — 18px mínimo, entrelinha 1.7, sem serifa. Pensado para leitura confortável por pessoas idosas.</p>
+        <span class="eyebrow">Eyebrow — rótulo de seção</span>
+        <p><span class="todo">[marcador pendente]</span> — conteúdo a preencher, sempre visível.</p>
+      </div>
+
+      <h2>Botões (alvo de toque ≥ 48px)</h2>
+      <div class="row">
+        <a class="btn btn--primary btn--lg" href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Agendar uma conversa</a>
+        <a class="btn btn--primary" href="#">Primário</a>
+        <a class="btn btn--ghost" href="#">Secundário</a>
+        <span class="section--dark" style="padding:var(--space-4);border-radius:var(--radius-md)"><a class="btn btn--light" href="#">Sobre fundo escuro</a></span>
+      </div>
+
+      <h2>Faixa de destaque</h2>
+      <span class="badge">Atendimento online para adultos e idosos</span>
+
+      <h2>Card</h2>
+      <div class="cards" style="max-width:720px">
+        <div class="card"><h3>Título do card</h3><p>Texto curto do card.</p></div>
+        <div class="card"><h3>Título do card</h3><p>Texto curto do card.</p></div>
+      </div>
+
+      <h2>Passos</h2>
+      <ol class="steps">
+        <li class="step"><h3>Passo</h3><p>Descrição.</p></li>
+        <li class="step"><h3>Passo</h3><p>Descrição.</p></li>
+        <li class="step"><h3>Passo</h3><p>Descrição.</p></li>
+      </ol>
+
+      <h2>Acordeão (FAQ)</h2>
+      <div class="faq" style="max-width:720px">
+        <details class="faq__item"><summary>Pergunta de exemplo</summary><p>Resposta. Abre com Enter ou Espaço pelo teclado.</p></details>
+      </div>
+
+      <h2>Nota</h2>
+      <p class="note"><strong>Nota:</strong> bloco de informação complementar.</p>
+    </div>
+  </main>
+</body>
+</html>

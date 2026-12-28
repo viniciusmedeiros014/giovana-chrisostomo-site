@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# [domínio do site] pendente
+Sitemap: https://[dominio]/sitemap.xml

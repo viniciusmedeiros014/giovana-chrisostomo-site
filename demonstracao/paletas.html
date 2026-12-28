@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demonstração de paletas | Giovana Chrisóstomo</title>
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<!-- Só para decidir as cores: mostra a página inicial real e troca as cores por cima. Nada aqui muda o site. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto 1fr;height:100dvh;background:#DCD7D1;color:#2E2420;font:400 1rem/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem;padding:.75rem clamp(.75rem,2vw,1.5rem);background:#fff}
+fieldset{display:flex;gap:.5rem;border:0;padding:0;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{position:relative;cursor:pointer}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label>span{display:flex;align-items:center;gap:.65rem;min-height:3rem;padding:.35rem 1rem;border:2px solid #CFC7BF;border-radius:.5rem;white-space:nowrap}
+input:checked+span{border-color:#2E2420;font-weight:600}
+input:focus-visible+span{outline:3px solid #1F5FBF;outline-offset:2px}
+.cor{display:flex;border-radius:.25rem;overflow:hidden}
+.cor i{width:.9rem;height:1.5rem}
+.palco{display:grid;justify-items:center;min-height:0;overflow:hidden}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.celular .palco{padding:1rem}
+.celular iframe{width:390px;max-width:100%;max-height:844px;border-radius:1.25rem;box-shadow:0 0 0 .5rem #2E2420}
+@media (max-width:52rem){.tela{display:none}.paletas{display:grid;grid-template-columns:1fr 1fr;width:100%}label>span{padding-inline:.7rem}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <fieldset class="paletas"><legend>Paleta</legend></fieldset>
+  <fieldset class="tela"><legend>Tela</legend>
+    <label><input type="radio" name="tela" value="" checked><span>Computador</span></label>
+    <label><input type="radio" name="tela" value="celular"><span>Celular</span></label>
+  </fieldset>
+</header>
+<main class="palco"><iframe src="../modelo-receptivo/index.html" title="Página inicial com a paleta escolhida"></iframe></main>
+<script>
+// principal conduz; segunda acompanha (barra do convite, poltronas, novelo, mala); planta fica sempre verde
+const PALETAS = {
+  terracota: { nome: 'Terracota', fundo: '#FBF6F1', faixa: '#F3E8DE', texto: '#2E2420', suave: '#6A564C', principal: '#A4573A', segunda: '#5E6B3F', planta: '#5E6B3F', luz: '#F2B84B' },
+  verde:     { nome: 'Verde',     fundo: '#F7F3EC', faixa: '#EDE6DA', texto: '#2A2A22', suave: '#5B5A4C', principal: '#5E6B3F', segunda: '#A4573A', planta: '#5E6B3F', luz: '#F2B84B' },
+  figo:      { nome: 'Figo',      fundo: '#FAF5F3', faixa: '#F0E4E1', texto: '#2B1F25', suave: '#655059', principal: '#6E3B4E', segunda: '#66703F', planta: '#66703F', luz: '#EDB65C' },
+  tangerina: { nome: 'Tangerina', fundo: '#FFF8F0', faixa: '#FCEBDB', texto: '#33211A', suave: '#6E5344', principal: '#BF4A0C', segunda: '#4A6B3F', planta: '#4A6B3F', luz: '#FFC247' }
+};
+const quadro = document.querySelector('iframe'), grupo = document.querySelector('.paletas');
+let atual = PALETAS[location.hash.slice(1)] ? location.hash.slice(1) : 'terracota', mosaico;
+
+for (const [id, p] of Object.entries(PALETAS)) {
+  grupo.insertAdjacentHTML('beforeend', `<label><input type="radio" name="paleta" value="${id}"${id === atual ? ' checked' : ''}><span><span class="cor" aria-hidden="true">${[p.principal, p.segunda, p.faixa, p.luz].map(c => `<i style="background:${c}"></i>`).join('')}</span>${p.nome}</span></label>`);
+}
+const mistura = (a, b, q) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * q + parseInt(b.substr(i, 2), 16) * (1 - q)).toString(16).padStart(2, '0')).join('');
+
+async function pintar() {
+  const p = PALETAS[atual], doc = quadro.contentDocument;
+  if (!doc || !doc.head) return;
+  mosaico ??= await fetch('../assets/marca/mosaico-canteiro-areia.svg').then(r => r.text());
+  // o mosaico oficial é Areia com três tons próximos; aqui os tons saem da cor principal
+  const desenho = mosaico.replaceAll('#F3E8DE', p.faixa).replaceAll('#E8D5C7', mistura(p.principal, p.faixa, .14)).replaceAll('#DFC2B0', mistura(p.principal, p.faixa, .26)).replaceAll('#D2A994', mistura(p.principal, p.faixa, .42));
+  let folha = doc.getElementById('demo-paleta');
+  if (!folha) { folha = doc.createElement('style'); folha.id = 'demo-paleta'; doc.head.append(folha); }
+  folha.textContent = atual === 'terracota' ? '' : `:root{--brand-bg:${p.fundo};--brand-surface-alt:${p.faixa};--brand-text:${p.texto};--brand-text-muted:${p.suave};--brand-primary:${p.principal};--brand-folha:${p.segunda};--brand-luz:${p.luz}}
+.c-verde{fill:${p.planta}}.c-traco-verde{stroke:${p.planta}}
+.mosaico{background-image:url("data:image/svg+xml,${encodeURIComponent(desenho)}")}`;
+  history.replaceState(null, '', '#' + atual);
+}
+quadro.addEventListener('load', pintar);
+if (quadro.contentDocument?.readyState === 'complete') pintar();
+document.querySelector('.barra').addEventListener('change', e => {
+  if (e.target.name === 'paleta') { atual = e.target.value; pintar(); }
+  else document.body.classList.toggle('celular', e.target.value === 'celular');
+});
+</script>
+</body>
+</html>
